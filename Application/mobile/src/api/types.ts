@@ -187,6 +187,8 @@ export interface PriceGuideDTO {
   avg: number;
   high: number;
   trend: number[];
+  /** Server path of a real crop photo, when the demo data has one. */
+  photo?: string | null;
 }
 
 export interface AlertDTO {

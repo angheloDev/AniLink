@@ -8,6 +8,7 @@ export interface IPriceGuide {
   avg: number;
   high: number;
   trend: number[];
+  photo?: string | null;
 }
 
 const schema = new Schema<IPriceGuide>({
@@ -18,6 +19,7 @@ const schema = new Schema<IPriceGuide>({
   avg: Number,
   high: Number,
   trend: { type: [Number], default: [] },
+  photo: { type: String, default: null },
 });
 
 export const PriceGuide = model<IPriceGuide>('PriceGuide', schema);

@@ -350,7 +350,7 @@ export const tl: Translations = {
     reviewed: 'Na-review na',
     rider: 'Rider',
     riderOnTheWay: 'Papunta na ang rider mo',
-    riderName: 'Kuya Dodong',
+    riderName: 'Dodong',
     track: 'Subaybayan ang delivery',
   },
   pay: {
@@ -472,6 +472,10 @@ export const tl: Translations = {
     soonTitle: 'Malapit nang magbukas ang subscription',
     soonBody: 'Gamitin nang buo ang lahat ng feature habang demo pa.',
     roleNote: 'Isang role lang ang sakop ng bawat plano. Gamit mo ang farmer at buyer mode? Pumili ng plano para sa bawat isa.',
+    introTitle: 'Pumili ng plano',
+    introSub: 'Mag-subscribe para makabili o makapagbenta sa AniLink',
+    continuePreview: 'Magpatuloy muna sa preview mode',
+    previewNote: 'Sa preview mode, naka-lock ang lahat ng feature hanggang mag-subscribe ka. Makikita mo ang mga planong ito sa Profile anumang oras.',
     plans: {
       starter: { name: 'Starter', for: 'Para sa maliliit na magsasakang nagsisimula' },
       pro: { name: 'Pro', for: 'Para sa mga magsasakang maraming benta' },

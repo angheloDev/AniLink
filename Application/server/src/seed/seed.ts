@@ -9,6 +9,7 @@ import { Review } from '../models/Review';
 import { User } from '../models/User';
 import { barangayCoords } from '../services/geo';
 import { BUYERS, FARMERS, GUIDES, LISTINGS } from './data';
+import { guidePhoto, listingPhotos } from './photos';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -43,7 +44,7 @@ export async function seed(): Promise<{ users: number; listings: number }> {
   }
 
   for (const g of GUIDES) {
-    await PriceGuide.create({ crop: g.crop, category: g.category, unit: g.unit, low: Math.round(g.avg * 0.8), avg: g.avg, high: Math.round(g.avg * 1.25), trend: trend(g.avg) });
+    await PriceGuide.create({ crop: g.crop, category: g.category, unit: g.unit, low: Math.round(g.avg * 0.8), avg: g.avg, high: Math.round(g.avg * 1.25), trend: trend(g.avg), photo: guidePhoto(g.crop) });
   }
 
   const listingDocs: InstanceType<typeof Listing>[] = [];
@@ -68,7 +69,7 @@ export async function seed(): Promise<{ users: number; listings: number }> {
         delivery: !!l.del,
         barangay: farmer.barangay,
         coords,
-        photos: [],
+        photos: listingPhotos(l.t),
         views: 10 + ((i * 17) % 90),
         createdAt: new Date(now - (i % 9) * DAY - i * 3600_000),
       }),
@@ -89,7 +90,7 @@ export async function seed(): Promise<{ users: number; listings: number }> {
     const buyer = buyerDocs[buyerIdx];
     const qty = 2 + (rating % 3);
     const order = await Order.create({
-      listingId: l._id, buyerId: buyer._id, sellerId: l.sellerId, title: l.title, unit: l.unit, quantity: qty, pricePerUnit: l.price,
+      listingId: l._id, buyerId: buyer._id, sellerId: l.sellerId, title: l.title, unit: l.unit, photo: l.photos[0], quantity: qty, pricePerUnit: l.price,
       total: qty * l.price, delivery: 'pickup', date: new Date(now - 6 * DAY).toISOString().slice(0, 10), paymentMethod: 'ewallet_a', paymentRef: `AL-${String(l._id).slice(-8).toUpperCase()}`,
       status: 'completed',
       history: [{ status: 'pending_payment', at: new Date(now - 9 * DAY) }, { status: 'paid', at: new Date(now - 9 * DAY) }, { status: 'completed', at: new Date(now - 7 * DAY) }],
@@ -107,12 +108,12 @@ export async function seed(): Promise<{ users: number; listings: number }> {
   const tomato = byTitle('Baguio Tomatoes');
   const day = (n: number) => new Date(now + n * DAY).toISOString().slice(0, 10);
   await Order.create({
-    listingId: mango._id, buyerId: demoBuyer._id, sellerId: mango.sellerId, title: mango.title, unit: mango.unit, quantity: 10, pricePerUnit: 125, total: 1250,
+    listingId: mango._id, buyerId: demoBuyer._id, sellerId: mango.sellerId, title: mango.title, unit: mango.unit, photo: mango.photos[0], quantity: 10, pricePerUnit: 125, total: 1250,
     delivery: 'pickup', date: day(-2), paymentMethod: 'ewallet_b', paymentRef: 'AL-7C21D9AA', status: 'completed',
     history: [{ status: 'pending_payment', at: new Date(now - 5 * DAY) }, { status: 'paid', at: new Date(now - 5 * DAY) }, { status: 'preparing', at: new Date(now - 4 * DAY) }, { status: 'ready_for_pickup', at: new Date(now - 3 * DAY) }, { status: 'completed', at: new Date(now - 2 * DAY) }],
   });
   await Order.create({
-    listingId: tomato._id, buyerId: demoBuyer._id, sellerId: tomato.sellerId, title: tomato.title, unit: tomato.unit, quantity: 5, pricePerUnit: 80, total: 400,
+    listingId: tomato._id, buyerId: demoBuyer._id, sellerId: tomato.sellerId, title: tomato.title, unit: tomato.unit, photo: tomato.photos[0], quantity: 5, pricePerUnit: 80, total: 400,
     delivery: 'delivery', date: day(1), paymentMethod: 'ewallet_a', paymentRef: 'AL-31B0E4F2', status: 'preparing',
     history: [{ status: 'pending_payment', at: new Date(now - DAY) }, { status: 'paid', at: new Date(now - DAY) }, { status: 'preparing', at: new Date(now - 3600_000) }],
   });

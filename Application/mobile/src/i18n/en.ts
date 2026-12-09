@@ -348,7 +348,7 @@ export const en = {
     reviewed: 'Reviewed',
     rider: 'Rider',
     riderOnTheWay: 'Your rider is on the way',
-    riderName: 'Kuya Dodong',
+    riderName: 'Dodong',
     track: 'Track delivery',
   },
   pay: {
@@ -470,6 +470,10 @@ export const en = {
     soonTitle: 'Subscriptions open soon',
     soonBody: 'Enjoy full access to every feature during the demo.',
     roleNote: 'Each plan covers one role. Using both farmer and buyer mode? Pick a plan for each.',
+    introTitle: 'Choose your plan',
+    introSub: 'Subscribe to start buying or selling on AniLink',
+    continuePreview: 'Continue in preview mode for now',
+    previewNote: 'Preview mode keeps every feature locked until you subscribe. You can find these plans in Profile any time.',
     plans: {
       starter: { name: 'Starter', for: 'For small farmers starting out' },
       pro: { name: 'Pro', for: 'For farmers who sell a lot' },
