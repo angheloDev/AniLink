@@ -44,6 +44,7 @@ describe('Nav', () => {
     renderWithProviders(<Nav />);
     expect(screen.getByRole('link', { name: en['nav.features'] })).toHaveAttribute('href', '#features');
     expect(screen.getByRole('link', { name: en['nav.how'] })).toHaveAttribute('href', '#how');
+    expect(screen.getByRole('link', { name: en['nav.pricing'] })).toHaveAttribute('href', '#pricing');
     expect(screen.getByRole('link', { name: en['nav.about'] })).toHaveAttribute('href', '#about');
     expect(screen.getByRole('link', { name: en['nav.faq'] })).toHaveAttribute('href', '#faq');
   });
