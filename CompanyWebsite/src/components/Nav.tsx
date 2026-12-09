@@ -10,6 +10,7 @@ import { ThemeToggle } from './ThemeToggle';
 export const NAV_LINKS = [
   { href: '#features', key: 'nav.features' },
   { href: '#how', key: 'nav.how' },
+  { href: '#pricing', key: 'nav.pricing' },
   { href: '#about', key: 'nav.about' },
   { href: '#faq', key: 'nav.faq' },
 ] as const;

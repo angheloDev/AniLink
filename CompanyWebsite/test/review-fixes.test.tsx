@@ -227,7 +227,7 @@ describe('layout guards found by the browser check', () => {
   it('desktop nav links never wrap onto two lines (Tagalog is longer)', () => {
     renderWithProviders(<Nav />);
     const links = Array.from(document.querySelectorAll('nav[aria-label="Primary"] a'));
-    expect(links.length).toBe(4);
+    expect(links.length).toBe(5);
     for (const a of links) expect(a.className).toContain('whitespace-nowrap');
   });
 

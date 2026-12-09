@@ -18,7 +18,7 @@ beforeEach(() => {
 describe('App', () => {
   it('renders every section in the designed order', () => {
     const { container } = render(<App />);
-    const order = ['#top', '#stats', '#features', '#how', '#produce', '#about', '#faq', '#download', 'footer'];
+    const order = ['#top', '#stats', '#features', '#how', '#pricing', '#produce', '#about', '#faq', '#download', 'footer'];
     const nodes = order.map((sel) => container.querySelector(sel));
     nodes.forEach((n, i) => expect(n, order[i]).not.toBeNull());
     for (let i = 1; i < nodes.length; i++) {

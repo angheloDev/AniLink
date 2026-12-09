@@ -6,6 +6,7 @@ import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { HowItWorks } from './components/HowItWorks';
 import { Nav } from './components/Nav';
+import { Pricing } from './components/Pricing';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Produce } from './components/Produce';
 import { Stats } from './components/Stats';
@@ -38,6 +39,7 @@ export default function App() {
             <Stats />
             <Features />
             <HowItWorks />
+            <Pricing />
             <Produce />
             <About />
             <Faq />

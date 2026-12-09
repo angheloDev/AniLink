@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { BadgeCheck, Bell, Heart, LineChart, LogOut, Package, Pencil, Settings, Sprout, Repeat } from 'lucide-react-native';
+import { BadgeCheck, Bell, Crown, Heart, LineChart, LogOut, Package, Pencil, Settings, Sprout, Repeat } from 'lucide-react-native';
 import React, { useState } from 'react';
 import { Alert, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -101,6 +101,7 @@ export default function Profile() {
         <SettingsRow testID="row-favorites" label={t('profile.favorites')} icon={<Heart size={20} color={colors.eyebrow} />} onPress={() => router.push('/favorites')} />
         <SettingsRow testID="row-alerts" label={t('profile.alerts')} icon={<Bell size={20} color={colors.eyebrow} />} onPress={() => router.push('/alerts')} />
         <SettingsRow testID="row-price-guide" label={t('profile.priceGuide')} icon={<LineChart size={20} color={colors.eyebrow} />} onPress={() => router.push('/price-guide')} />
+        <SettingsRow testID="row-pricing" label={t('profile.pricing')} icon={<Crown size={20} color={colors.eyebrow} />} onPress={() => router.push('/pricing')} />
         {farmer ? (
           <SettingsRow
             testID="row-verification"
