@@ -536,8 +536,6 @@ export const en = {
     faq3a: 'Open your profile, tap Verification and upload your ID and farm photo.',
     faq4q: 'Can I be both a farmer and a buyer?',
     faq4a: 'Yes. Switch modes any time from your profile.',
-    photoCredits: 'Photo credits',
-    photoCreditsBody: 'Produce photos in the demo listings come from Wikimedia Commons.',
   },
 };
 

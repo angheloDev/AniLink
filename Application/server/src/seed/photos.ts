@@ -3,42 +3,77 @@ import { Order } from '../models/Order';
 import { PriceGuide } from '../models/PriceGuide';
 
 /**
- * Real produce photos for the demo data: the same files the company website uses, kept in server/seed-photos
- * and served at /seed-photos. They live on the server, so the app downloads them like any listing photo.
- * Who took each photo, and its licence, is in server/seed-photos/CREDITS.md.
+ * Temporary real photos for the demo data, kept in server/seed-photos and served at /seed-photos. They live on the
+ * server, so the app downloads them like any listing photo. All are public domain or CC0, so no credit is needed.
  */
 export const SEED_PHOTOS_PATH = '/seed-photos';
 const url = (id: string) => `${SEED_PHOTOS_PATH}/${id}.jpg`;
 
-/** Seeded listing title -> photo. Listings without a matching photo keep the emoji art. */
+/** Seeded listing title -> photo. Every seeded listing has one; listings people post without a photo keep the emoji art. */
 const LISTING_PHOTOS: Record<string, string> = {
   'Baguio Tomatoes': 'tomato',
   'Native Eggplant (Talong)': 'eggplant',
+  'Fresh Okra': 'okra',
+  Ampalaya: 'ampalaya',
+  'String Beans (Sitaw)': 'sitaw',
   'Sweet Corn': 'corn',
   'Fresh Pechay': 'pechay',
   Kangkong: 'kangkong',
+  'Romaine Lettuce': 'lettuce',
+  Mustasa: 'mustasa',
+  'Kalabasa (Squash)': 'kalabasa',
+  'Sayote (Chayote)': 'sayote',
+  'Bell Pepper Mix': 'bellpepper',
   'Carabao Mangoes': 'mango',
   'Lakatan Bananas': 'banana',
   'Saba Bananas': 'banana',
+  Papaya: 'papaya',
   Pineapple: 'pineapple',
+  Calamansi: 'calamansi',
+  Santol: 'santol',
+  'Yakan Woven Cloth': 'yakan',
+  'Handwoven Banig Mat': 'rattan',
+  'Sampaguita Garlands': 'sampaguita',
+  'Pearl-Shell Keychains': 'shellcraft',
+  'Bamboo Basket': 'basket',
   'Camote (Sweet Potato)': 'kamote',
   Cassava: 'cassava',
-  'Bamboo Basket': 'basket',
-  'Handwoven Banig Mat': 'rattan',
+  'Gabi (Taro)': 'gabi',
+  'Ube (Purple Yam)': 'ube',
+  'Ginger (Luya)': 'ginger',
+  'Native Eggs': 'eggs',
+  'Fresh Coconut': 'coconut',
+  'Coconut Vinegar 1L': 'vinegar',
+  'Dried Seaweed (Guso)': 'seaweed',
+  'Malunggay Leaves': 'malunggay',
+  Durian: 'durian',
+  Mangosteen: 'mangosteen',
+  Rambutan: 'rambutan',
+  'Virgin Coconut Oil 500ml': 'coconutoil',
+  'Brown Rice 25kg Sack': 'brownrice',
+  'Jasmine White Rice 25kg Sack': 'whiterice',
+  'Corn Grits': 'corngrits',
+  'Mung Beans (Monggo)': 'monggo',
 };
 
 /** Price Guide crop -> photo. */
 const GUIDE_PHOTOS: Record<string, string> = {
   Tomato: 'tomato',
   Eggplant: 'eggplant',
+  Okra: 'okra',
+  Ampalaya: 'ampalaya',
   'Sweet Corn': 'corn',
   Pechay: 'pechay',
   Kangkong: 'kangkong',
   Mango: 'mango',
   Lakatan: 'banana',
   Pineapple: 'pineapple',
+  Papaya: 'papaya',
+  Calamansi: 'calamansi',
   Camote: 'kamote',
   Cassava: 'cassava',
+  Ginger: 'ginger',
+  'Fresh Coconut': 'coconut',
 };
 
 export const SEED_PHOTO_FILES = [...new Set([...Object.values(LISTING_PHOTOS), ...Object.values(GUIDE_PHOTOS)])].map((id) => `${id}.jpg`);

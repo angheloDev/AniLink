@@ -19,6 +19,7 @@ beforeAll(async () => {
 afterAll(teardownDb);
 
 describe('seed photos', () => {
+
   it('ships every photo the seed points at', () => {
     for (const f of SEED_PHOTO_FILES) expect(existsSync(path.join(__dirname, '..', 'seed-photos', f)), f).toBe(true);
   });
@@ -32,8 +33,9 @@ describe('seed photos', () => {
   it('gives the matching seeded listings, orders and price guide crops a real photo', async () => {
     expect((await Listing.findOne({ title: 'Baguio Tomatoes' }))!.photos).toEqual(['/seed-photos/tomato.jpg']);
     expect((await Listing.findOne({ title: 'Handwoven Banig Mat' }))!.photos).toEqual(['/seed-photos/rattan.jpg']);
-    expect((await Listing.findOne({ title: 'Durian' }))!.photos).toEqual([]);
-    expect(await Listing.countDocuments({ 'photos.0': { $exists: true } })).toBeGreaterThanOrEqual(13);
+    expect((await Listing.findOne({ title: 'Durian' }))!.photos).toEqual(['/seed-photos/durian.jpg']);
+    expect(await Listing.countDocuments({ photos: { $size: 0 } })).toBe(0);
+    expect(await PriceGuide.countDocuments({ photo: null })).toBe(0);
     expect((await Order.findOne({ title: 'Carabao Mangoes', quantity: 10 }))!.photo).toBe('/seed-photos/mango.jpg');
     expect((await PriceGuide.findOne({ crop: 'Lakatan' }))!.photo).toBe('/seed-photos/banana.jpg');
   });

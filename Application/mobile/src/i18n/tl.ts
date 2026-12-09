@@ -538,7 +538,5 @@ export const tl: Translations = {
     faq3a: 'Buksan ang profile, i-tap ang Beripikasyon at i-upload ang ID at larawan ng sakahan.',
     faq4q: 'Puwede ba akong magsasaka at mamimili?',
     faq4a: 'Oo. Magpalit ng mode anumang oras mula sa profile mo.',
-    photoCredits: 'Pinagmulan ng mga larawan',
-    photoCreditsBody: 'Mula sa Wikimedia Commons ang mga larawan ng ani sa mga demo listing.',
   },
 };

@@ -18,8 +18,8 @@ export function createApp(): Express {
   app.use(cors());
   app.use(express.json({ limit: '2mb' }));
   app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
-  // Real produce photos for the demo listings (see src/seed/photos.ts). They never change, so phones can cache them.
-  app.use(SEED_PHOTOS_PATH, express.static(path.join(__dirname, '..', 'seed-photos'), { maxAge: '7d', immutable: true }));
+  // Temporary real photos for the demo listings (see src/seed/photos.ts).
+  app.use(SEED_PHOTOS_PATH, express.static(path.join(__dirname, '..', 'seed-photos'), { maxAge: '1d' }));
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, time: new Date().toISOString() });
