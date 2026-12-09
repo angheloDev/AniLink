@@ -13,7 +13,7 @@ jest.mock('../src/api/endpoints', () => ({ openConversation: jest.fn() }));
 const conv = (id: string, extra: Partial<ConversationDTO> = {}): ConversationDTO => ({
   id,
   listing: { id: `l-${id}`, title: 'Tomatoes', photo: null, price: 40, unit: 'kg', category: 'vegetables' },
-  other: { id: 'seller1', name: 'Mang Jose', photoUrl: null, verified: true },
+  other: { id: 'seller1', name: 'Jose Reyes', photoUrl: null, verified: true },
   role: 'buyer',
   lastMessage: '',
   lastAt: '2026-11-23T01:00:00.000Z',

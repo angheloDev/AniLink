@@ -350,7 +350,7 @@ export const tl: Translations = {
     reviewed: 'Na-review na',
     rider: 'Rider',
     riderOnTheWay: 'Papunta na ang rider mo',
-    riderName: 'Kuya Dodong',
+    riderName: 'Dodong',
     track: 'Subaybayan ang delivery',
   },
   pay: {

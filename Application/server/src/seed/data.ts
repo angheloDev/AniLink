@@ -10,19 +10,19 @@ export interface SeedFarmer {
 }
 
 export const FARMERS: SeedFarmer[] = [
-  { key: 'ruben', email: 'farmer@anilink.demo', name: 'Mang Ruben Salazar', barangay: 'Tumaga', verified: true, farm: { name: 'Salazar Family Farm', description: 'Third-generation vegetable growers in Tumaga. Harvested every morning.', crops: ['Tomato', 'Eggplant', 'Okra', 'Sweet Corn'] } },
-  { key: 'nena', email: 'nena@anilink.demo', name: 'Aling Nena Cruz', barangay: 'Pasonanca', verified: true, farm: { name: "Nena's Highland Garden", description: 'Cool-climate leafy greens grown near Pasonanca Park.', crops: ['Pechay', 'Lettuce', 'Kangkong'] } },
-  { key: 'jamal', email: 'jamal@anilink.demo', name: 'Kuya Jamal Hassan', barangay: 'Talisayan', verified: true, farm: { name: 'Hassan Orchard', description: 'Mangoes, bananas and tropical fruit from the east coast.', crops: ['Mango', 'Banana', 'Pineapple'] } },
-  { key: 'lorna', email: 'lorna@anilink.demo', name: 'Ate Lorna Abdul', barangay: 'Vitali', verified: false, farm: { name: 'Abdul Weavers', description: 'Yakan weaving and handmade crafts passed down in our family.', crops: ['Yakan cloth', 'Banig'] } },
-  { key: 'pedring', email: 'pedring@anilink.demo', name: 'Mang Pedring Lim', barangay: 'Culianan', verified: false, farm: { name: 'Lim Root Crops', description: 'Camote, cassava and gabi from the upland farms of Culianan.', crops: ['Camote', 'Cassava', 'Gabi'] } },
-  { key: 'rosa', email: 'rosa@anilink.demo', name: 'Aling Rosa Villanueva', barangay: 'Mercedes', verified: false, farm: { name: 'Rosa Coastal Farm', description: 'Coconut products, native eggs and seaweed.', crops: ['Coconut', 'Eggs', 'Seaweed'] } },
-  { key: 'ismael', email: 'ismael@anilink.demo', name: 'Kuya Ismael Sali', barangay: 'Manicahan', verified: true, farm: { name: 'Sali Fruit Farm', description: 'Seasonal premium fruit: durian, mangosteen and rambutan.', crops: ['Durian', 'Mangosteen', 'Rambutan'] } },
-  { key: 'marites', email: 'marites@anilink.demo', name: 'Ate Marites Ramos', barangay: 'Ayala', verified: false, farm: { name: 'Ramos Rice Farm', description: 'Rice and grains milled fresh in Ayala.', crops: ['Rice', 'Corn', 'Monggo'] } },
+  { key: 'ruben', email: 'farmer@anilink.demo', name: 'Ruben Salazar', barangay: 'Tumaga', verified: true, farm: { name: 'Salazar Family Farm', description: 'Third-generation vegetable growers in Tumaga. Harvested every morning.', crops: ['Tomato', 'Eggplant', 'Okra', 'Sweet Corn'] } },
+  { key: 'nena', email: 'nena@anilink.demo', name: 'Nena Cruz', barangay: 'Pasonanca', verified: true, farm: { name: "Nena's Highland Garden", description: 'Cool-climate leafy greens grown near Pasonanca Park.', crops: ['Pechay', 'Lettuce', 'Kangkong'] } },
+  { key: 'jamal', email: 'jamal@anilink.demo', name: 'Jamal Hassan', barangay: 'Talisayan', verified: true, farm: { name: 'Hassan Orchard', description: 'Mangoes, bananas and tropical fruit from the east coast.', crops: ['Mango', 'Banana', 'Pineapple'] } },
+  { key: 'lorna', email: 'lorna@anilink.demo', name: 'Lorna Abdul', barangay: 'Vitali', verified: false, farm: { name: 'Abdul Weavers', description: 'Yakan weaving and handmade crafts passed down in our family.', crops: ['Yakan cloth', 'Banig'] } },
+  { key: 'pedring', email: 'pedring@anilink.demo', name: 'Pedring Lim', barangay: 'Culianan', verified: false, farm: { name: 'Lim Root Crops', description: 'Camote, cassava and gabi from the upland farms of Culianan.', crops: ['Camote', 'Cassava', 'Gabi'] } },
+  { key: 'rosa', email: 'rosa@anilink.demo', name: 'Rosa Villanueva', barangay: 'Mercedes', verified: false, farm: { name: 'Rosa Coastal Farm', description: 'Coconut products, native eggs and seaweed.', crops: ['Coconut', 'Eggs', 'Seaweed'] } },
+  { key: 'ismael', email: 'ismael@anilink.demo', name: 'Ismael Sali', barangay: 'Manicahan', verified: true, farm: { name: 'Sali Fruit Farm', description: 'Seasonal premium fruit: durian, mangosteen and rambutan.', crops: ['Durian', 'Mangosteen', 'Rambutan'] } },
+  { key: 'marites', email: 'marites@anilink.demo', name: 'Marites Ramos', barangay: 'Ayala', verified: false, farm: { name: 'Ramos Rice Farm', description: 'Rice and grains milled fresh in Ayala.', crops: ['Rice', 'Corn', 'Monggo'] } },
 ];
 
 export const BUYERS = [
   { email: 'buyer@anilink.demo', name: 'Carla Mendoza', barangay: 'Tetuan' },
-  { email: 'benny@anilink.demo', name: 'Chef Benny Tan', barangay: 'Zone IV (Poblacion)' },
+  { email: 'benny@anilink.demo', name: 'Benny Tan', barangay: 'Zone IV (Poblacion)' },
   { email: 'lita@anilink.demo', name: 'Lita Gomez (Sari-sari Store)', barangay: 'Guiwan' },
 ];
 

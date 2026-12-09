@@ -348,7 +348,7 @@ export const en = {
     reviewed: 'Reviewed',
     rider: 'Rider',
     riderOnTheWay: 'Your rider is on the way',
-    riderName: 'Kuya Dodong',
+    riderName: 'Dodong',
     track: 'Track delivery',
   },
   pay: {
