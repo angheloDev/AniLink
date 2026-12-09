@@ -11,6 +11,7 @@ import { EmptyState } from '../components/EmptyState';
 import { Input } from '../components/Input';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { Skeleton } from '../components/Skeleton';
+import { ProductArt } from '../components/ProductArt';
 import { Sparkline } from '../components/Sparkline';
 import { Text } from '../components/Text';
 import { emojiFor } from '../lib/emoji';
@@ -52,7 +53,11 @@ export default function PriceGuide() {
             return (
               <Card testID={`guide-${g.crop}`} style={{ gap: 12 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                  <Text style={{ fontSize: 34, lineHeight: 44 }}>{emojiFor(g.crop, g.category)}</Text>
+                  {g.photo ? (
+                    <ProductArt title={g.crop} category={g.category} photo={g.photo} height={44} width={44} radius={12} />
+                  ) : (
+                    <Text style={{ fontSize: 34, lineHeight: 44 }}>{emojiFor(g.crop, g.category)}</Text>
+                  )}
                   <View style={{ flex: 1 }}>
                     <Text variant="subtitle">{g.crop}</Text>
                     <Text variant="caption">{t('priceGuide.perUnit', { unit: t(`units.${g.unit}`) })}</Text>

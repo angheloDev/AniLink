@@ -11,12 +11,15 @@ import { ordersRouter } from './routes/orders';
 import { priceGuideRouter } from './routes/priceGuide';
 import { uploadsRouter } from './routes/uploads';
 import { usersRouter } from './routes/users';
+import { SEED_PHOTOS_PATH } from './seed/photos';
 
 export function createApp(): Express {
   const app = express();
   app.use(cors());
   app.use(express.json({ limit: '2mb' }));
   app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
+  // Real produce photos for the demo listings (see src/seed/photos.ts). They never change, so phones can cache them.
+  app.use(SEED_PHOTOS_PATH, express.static(path.join(__dirname, '..', 'seed-photos'), { maxAge: '7d', immutable: true }));
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, time: new Date().toISOString() });

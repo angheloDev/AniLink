@@ -1,6 +1,7 @@
+import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { Check, Eye, Lock, Sparkles } from 'lucide-react-native';
-import React, { useState } from 'react';
-import { Alert, ScrollView, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Alert, BackHandler, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '../components/Badge';
@@ -12,6 +13,7 @@ import { Text } from '../components/Text';
 import { formatPeso } from '../lib/format';
 import { DEMO_UNLOCKED, maxSavingsPercent, plansFor, priceFor, quarterlySavings, type BillingPeriod, type Plan, type PlanRole } from '../lib/plans';
 import { useCurrentUser } from '../store/auth';
+import { usePlanIntro } from '../store/planIntro';
 import { useTheme } from '../theme/useTheme';
 
 export default function Pricing() {
@@ -21,14 +23,34 @@ export default function Pricing() {
   const user = useCurrentUser();
   const [role, setRole] = useState<PlanRole>(user.role === 'farmer' ? 'farmer' : 'buyer');
   const [period, setPeriod] = useState<BillingPeriod>('monthly');
+  // Shown right after sign-up (intro=1): no way back, and "continue in preview mode" is the only way into the app.
+  const intro = useLocalSearchParams<{ intro?: string }>().intro === '1';
+
+  useEffect(() => {
+    if (!intro) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => true);
+    return () => sub.remove();
+  }, [intro]);
+
+  async function continueInPreview() {
+    await usePlanIntro.getState().finish(user.id);
+    router.replace('/(tabs)/home');
+  }
 
   // Display only for now: subscriptions are not live, and nothing is locked during the demo.
   const showSoon = () => Alert.alert(t('pricing.soonTitle'), t('pricing.soonBody'));
 
   return (
     <View testID="pricing-screen" style={{ flex: 1, backgroundColor: colors.bg }}>
-      <ScreenHeader title={t('pricing.title')} subtitle={t('pricing.sub')} />
-      <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: insets.bottom + 32, gap: 14 }}>
+      {intro ? (
+        <>
+          <Stack.Screen options={{ gestureEnabled: false }} />
+          <ScreenHeader noBack title={t('pricing.introTitle')} subtitle={t('pricing.introSub')} />
+        </>
+      ) : (
+        <ScreenHeader title={t('pricing.title')} subtitle={t('pricing.sub')} />
+      )}
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: intro ? 24 : insets.bottom + 32, gap: 14 }}>
         {DEMO_UNLOCKED ? (
           <View testID="pricing-demo-banner" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.sun, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10 }}>
             <Sparkles size={18} color="#1F1E1B" />
@@ -66,6 +88,20 @@ export default function Pricing() {
           {t('pricing.roleNote')}
         </Text>
       </ScrollView>
+      {intro ? (
+        <View
+          testID="pricing-intro-footer"
+          style={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: insets.bottom + 12, gap: 8, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.bg }}
+        >
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Lock size={14} color={colors.muted} />
+            <Text variant="caption" style={{ flex: 1 }}>
+              {t('pricing.previewNote')}
+            </Text>
+          </View>
+          <Button testID="continue-preview" label={t('pricing.continuePreview')} variant="ghost" icon={<Eye size={18} color={colors.text} />} onPress={continueInPreview} />
+        </View>
+      ) : null}
     </View>
   );
 }

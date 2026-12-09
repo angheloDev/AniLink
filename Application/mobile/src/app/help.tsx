@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Card } from '../components/Card';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { Text } from '../components/Text';
+import { PHOTO_CREDITS } from '../lib/photoCredits';
 import { useTheme } from '../theme/useTheme';
 
 export default function Help() {
@@ -31,6 +32,17 @@ export default function Help() {
             </Card>
           </Pressable>
         ))}
+        <Card testID="photo-credits" style={{ gap: 8, marginTop: 8 }}>
+          <Text variant="subtitle" style={{ fontSize: 15.5 }}>
+            {t('settings.photoCredits')}
+          </Text>
+          <Text variant="caption">{t('settings.photoCreditsBody')}</Text>
+          {PHOTO_CREDITS.map((c) => (
+            <Text key={c.subject} variant="caption">
+              {`${c.subject}: ${c.author} (${c.license})`}
+            </Text>
+          ))}
+        </Card>
       </ScrollView>
     </View>
   );

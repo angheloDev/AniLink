@@ -4,11 +4,19 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Pricing from '../src/app/pricing';
 import '../src/i18n';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { router } from 'expo-router';
 import { useAuth } from '../src/store/auth';
+import { usePlanIntro } from '../src/store/planIntro';
 import { ThemeProvider } from '../src/theme/ThemeProvider';
 
 jest.mock('lucide-react-native', () => new Proxy({}, { get: () => () => null }));
-jest.mock('expo-router', () => ({ router: { back: jest.fn(), canGoBack: () => true, replace: jest.fn(), push: jest.fn() } }));
+const mockParams: { intro?: string } = {};
+jest.mock('expo-router', () => ({
+  router: { back: jest.fn(), canGoBack: () => true, replace: jest.fn(), push: jest.fn() },
+  useLocalSearchParams: () => mockParams,
+  Stack: { Screen: () => null },
+}));
 
 const asRole = (role: 'farmer' | 'buyer') => {
   useAuth.setState({ user: { ...(useAuth.getState().user ?? ({} as never)), id: 'u1', name: 'Test', role } as never });
@@ -63,5 +71,40 @@ describe('Pricing screen', () => {
     await fireEvent.press(screen.getByTestId('choose-pro'));
     expect(alert).toHaveBeenCalledWith('Subscriptions open soon', 'Enjoy full access to every feature during the demo.');
     alert.mockRestore();
+  });
+
+  it('opened from Profile, it is a normal screen without the preview-mode exit', async () => {
+    asRole('buyer');
+    await show();
+    expect(screen.queryByTestId('continue-preview')).toBeNull();
+    expect(screen.getByText('Plans & pricing')).toBeTruthy();
+  });
+
+  describe('right after sign-up (intro)', () => {
+    beforeEach(() => {
+      mockParams.intro = '1';
+      usePlanIntro.setState({ seen: {} });
+    });
+    afterEach(() => {
+      delete mockParams.intro;
+    });
+
+    it('says preview mode locks everything and has no back button', async () => {
+      asRole('farmer');
+      await show();
+      expect(screen.getByText('Choose your plan')).toBeTruthy();
+      expect(screen.queryByLabelText('Back')).toBeNull();
+      expect(screen.getByTestId('pricing-intro-footer')).toHaveTextContent(/keeps every feature locked until you subscribe/);
+      expect(screen.getByTestId('plan-pro')).toBeTruthy();
+    });
+
+    it('lets the user in only through "continue in preview mode", and remembers it', async () => {
+      asRole('buyer');
+      await show();
+      await fireEvent.press(screen.getByTestId('continue-preview'));
+      expect(router.replace).toHaveBeenCalledWith('/(tabs)/home');
+      expect(usePlanIntro.getState().seen.u1).toBe(true);
+      expect(await AsyncStorage.getItem('anilink.planIntro.u1')).toBe('1');
+    });
   });
 });

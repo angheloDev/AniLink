@@ -470,6 +470,10 @@ export const en = {
     soonTitle: 'Subscriptions open soon',
     soonBody: 'Enjoy full access to every feature during the demo.',
     roleNote: 'Each plan covers one role. Using both farmer and buyer mode? Pick a plan for each.',
+    introTitle: 'Choose your plan',
+    introSub: 'Subscribe to start buying or selling on AniLink',
+    continuePreview: 'Continue in preview mode for now',
+    previewNote: 'Preview mode keeps every feature locked until you subscribe. You can find these plans in Profile any time.',
     plans: {
       starter: { name: 'Starter', for: 'For small farmers starting out' },
       pro: { name: 'Pro', for: 'For farmers who sell a lot' },
@@ -532,6 +536,8 @@ export const en = {
     faq3a: 'Open your profile, tap Verification and upload your ID and farm photo.',
     faq4q: 'Can I be both a farmer and a buyer?',
     faq4a: 'Yes. Switch modes any time from your profile.',
+    photoCredits: 'Photo credits',
+    photoCreditsBody: 'Produce photos in the demo listings come from Wikimedia Commons.',
   },
 };
 

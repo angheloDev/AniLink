@@ -472,6 +472,10 @@ export const tl: Translations = {
     soonTitle: 'Malapit nang magbukas ang subscription',
     soonBody: 'Gamitin nang buo ang lahat ng feature habang demo pa.',
     roleNote: 'Isang role lang ang sakop ng bawat plano. Gamit mo ang farmer at buyer mode? Pumili ng plano para sa bawat isa.',
+    introTitle: 'Pumili ng plano',
+    introSub: 'Mag-subscribe para makabili o makapagbenta sa AniLink',
+    continuePreview: 'Magpatuloy muna sa preview mode',
+    previewNote: 'Sa preview mode, naka-lock ang lahat ng feature hanggang mag-subscribe ka. Makikita mo ang mga planong ito sa Profile anumang oras.',
     plans: {
       starter: { name: 'Starter', for: 'Para sa maliliit na magsasakang nagsisimula' },
       pro: { name: 'Pro', for: 'Para sa mga magsasakang maraming benta' },
@@ -534,5 +538,7 @@ export const tl: Translations = {
     faq3a: 'Buksan ang profile, i-tap ang Beripikasyon at i-upload ang ID at larawan ng sakahan.',
     faq4q: 'Puwede ba akong magsasaka at mamimili?',
     faq4a: 'Oo. Magpalit ng mode anumang oras mula sa profile mo.',
+    photoCredits: 'Pinagmulan ng mga larawan',
+    photoCreditsBody: 'Mula sa Wikimedia Commons ang mga larawan ng ani sa mga demo listing.',
   },
 };
