@@ -10,7 +10,7 @@ describe('plans', () => {
   });
 
   it('carries the agreed prices', () => {
-    expect([byId('starter').monthly, byId('starter').quarterly]).toEqual([99, 249]);
+    expect([byId('starter').monthly, byId('starter').quarterly]).toEqual([100, 249]);
     expect([byId('pro').monthly, byId('pro').quarterly]).toEqual([199, 499]);
     expect([byId('suki').monthly, byId('suki').quarterly]).toEqual([49, 129]);
     expect([byId('business').monthly, byId('business').quarterly]).toEqual([399, 999]);
@@ -32,7 +32,9 @@ describe('plans', () => {
 
   it('never overstates the saving', () => {
     expect(savingsPercent(byId('pro'))).toBe(16); // 98 / 597 = 16.4%
-    expect(maxSavingsPercent('farmer')).toBe(16);
+    expect(quarterlySavings(byId('starter'))).toBe(51);
+    expect(savingsPercent(byId('starter'))).toBe(17); // 51 / 300 = 17%
+    expect(maxSavingsPercent('farmer')).toBe(17); // Starter 51 / 300 = 17%
     expect(maxSavingsPercent('buyer')).toBe(16); // Business 198 / 1197 = 16.5%
   });
 

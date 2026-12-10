@@ -8,7 +8,7 @@ The app owns this data in `Application/mobile/src/lib/plans.ts`.
 
 | Plan | For | Monthly | 3 months | Limit | Highlights |
 |---|---|---|---|---|---|
-| Starter | Small farmers | ₱99 | ₱249 | 10 active listings | Offers, chat, orders, basic dashboard, today's Price Guide, verified badge |
+| Starter | Small farmers | ₱100 | ₱249 | 10 active listings | Offers, chat, orders, basic dashboard, today's Price Guide, verified badge |
 | Pro ★ | Bigger farmers | ₱199 | ₱499 | Unlimited listings | 2 featured boosts/month, full insights, 8-week trends and price alerts, Pro badge, priority support |
 | Suki | Casual buyers | ₱49 | ₱129 | 8 orders/month | Offers, chat, 3 harvest alerts, today's Price Guide, favorites and reviews |
 | Business ★ | Restaurants, resellers | ₱399 | ₱999 | Unlimited orders (wholesale) | Unlimited alerts, purchase reports, 8-week trends, bulk requests (coming soon) |
@@ -16,10 +16,10 @@ The app owns this data in `Application/mobile/src/lib/plans.ts`.
 - **Preview mode (no plan):** browse listings, seller profiles and prices. Offers, chat, ordering and publishing are locked.
 - **The buyer limit counts orders per month.** This works across mixed units (kg, piece, tali, sack).
 - **One plan per role.** Someone using both farmer and buyer mode needs a plan for each.
-- **The 3-month saving is computed and rounded down.** The labels say "save up to 16%".
+- **The 3-month saving is computed and rounded down.** The labels say "save up to 17%" for farmers and "save up to 16%" for buyers.
 
 ## Decisions and why
-- **No free listings.** The owner was worried about multi-account abuse. Starter at ₱99 replaces a free tier as the cheap way in.
+- **No free listings.** The owner was worried about multi-account abuse. Starter at ₱100 (was ₱99, changed 2026-12-11 to match the payment provider) replaces a free tier as the cheap way in.
 - **No per-order service fee.** Subscriptions are the one revenue story, so nobody is charged twice. Featured listings became a Pro perk instead of a separate purchase.
 - **"Choose plan" is display only** for the demo. The app shows "Subscriptions open soon". On the website, the buttons lead to the download section, because subscribing happens only in the app.
 - **The website keeps a display copy** of the plans (`CompanyWebsite/src/content/plans.ts`). `CompanyWebsite/test/pricing.test.tsx` reads the app's file and fails if prices, limits or feature lists drift apart. The website deploys on its own, so importing across projects was rejected. A server `/api/plans` endpoint was rejected too: it isn't needed for a display-only screen and would break demos when the server is offline.

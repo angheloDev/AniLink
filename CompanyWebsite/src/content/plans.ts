@@ -51,7 +51,7 @@ export const PLANS: Plan[] = [
   {
     id: 'starter',
     role: 'farmer',
-    monthly: 99,
+    monthly: 100,
     quarterly: 249,
     limits: { activeListings: 10 },
     features: [
