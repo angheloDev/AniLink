@@ -74,9 +74,12 @@ describe('Pricing section', () => {
 
   it('shows 3-month prices and the saving', async () => {
     renderWithProviders(<Pricing />);
+    expect(screen.getByTestId('price-starter')).toHaveTextContent('₱100');
     expect(screen.getByTestId('price-pro')).toHaveTextContent('₱199');
     await userEvent.setup().click(screen.getByRole('button', { name: /^3 months/ }));
+    expect(screen.getByTestId('price-starter')).toHaveTextContent('₱249');
     expect(screen.getByTestId('price-pro')).toHaveTextContent('₱499');
+    expect(screen.getByText('Save ₱51 vs paying monthly')).toBeInTheDocument();
     expect(screen.getByText('Save ₱98 vs paying monthly')).toBeInTheDocument();
   });
 

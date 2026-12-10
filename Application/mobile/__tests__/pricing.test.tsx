@@ -58,9 +58,12 @@ describe('Pricing screen', () => {
   it('shows 3-month prices and the saving when the period changes', async () => {
     asRole('farmer');
     await show();
+    expect(screen.getByTestId('price-starter')).toHaveTextContent('₱100');
     expect(screen.getByTestId('price-pro')).toHaveTextContent('₱199');
     await fireEvent.press(screen.getByTestId('period-quarterly'));
+    expect(screen.getByTestId('price-starter')).toHaveTextContent('₱249');
     expect(screen.getByTestId('price-pro')).toHaveTextContent('₱499');
+    expect(screen.getByText('Save ₱51 vs paying monthly')).toBeTruthy();
     expect(screen.getByText('Save ₱98 vs paying monthly')).toBeTruthy();
   });
 
